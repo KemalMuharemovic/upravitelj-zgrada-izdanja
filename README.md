@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="icon.png" alt="Upravitelj zgrada" width="112">
+<img src="" alt="Upravitelj zgrada" width="112">
 
 # Upravitelj zgrada
 
