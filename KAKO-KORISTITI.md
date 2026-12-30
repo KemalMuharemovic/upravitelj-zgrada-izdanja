@@ -49,7 +49,7 @@ Ako upišete veći iznos od duga za odabrane mjesece, višak se plaća unaprijed
 
 ## Ko duguje
 
-- **Pregled** pokazuje ukupan dug, broj dužnika i najveće dugove.
+- **Pregled** pokazuje ukupan dug, broj dužnika i najveće dugove. Dugme **Uplati** uz dužnika otvara prozor za uplatu.
 - Na stranicama **Uplate** i **Stanari** uključite **Samo dužnici**.
 - Na stranici **Uplate** dugme **PDF za oglasnu ploču** pravi tabelu jedne zgrade za ispis, a **Izvezi u Excel** tabelu za dalju obradu.
 

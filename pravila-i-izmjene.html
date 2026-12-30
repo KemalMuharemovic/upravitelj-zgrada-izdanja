@@ -29,7 +29,7 @@
 </head>
 <body>
 <h1>Upravitelj zgrada</h1>
-<p class="soft">Pravila programa i izmjene po verzijama. Stanje za verziju 1.5.8, sastavljeno 30. 12. 2026.</p>
+<p class="soft">Pravila programa i izmjene po verzijama. Stanje za verziju 2.0.0, sastavljeno 30. 12. 2026.</p>
 
 <nav aria-label="Sadržaj">
   <a href="#zgrade">1. Zgrade i stanari</a>
@@ -130,7 +130,7 @@
 
 <h2 id="pregled">7. Pregled i izvještaji</h2>
 <ul>
-  <li><b>Pregled:</b> naplaćeno za tekući mjesec, ukupan dug, broj dužnika (i onih s dugom starijim od 6 mjeseci), stanje kase, naplata po mjesecima i zgradama, starost duga i najveći dugovi.</li>
+  <li><b>Pregled:</b> naplaćeno za tekući mjesec, ukupan dug, broj dužnika (i onih s dugom starijim od 6 mjeseci), stanje kase, naplata po mjesecima i zgradama, starost duga i najveći dugovi (uz svakog stoji dugme <b>Uplati</b>).</li>
   <li><b>Stanje kase:</b> sve uplate stanara i ostali prihodi, umanjeni za troškove, za sve zgrade.</li>
   <li>Dug ranijih godina upisan ručno računa se kao najstariji.</li>
   <li><b>Izvještaji:</b> zaduženo i plaćeno po mjesecima i zgradama, spisak dužnika i izvoz u Excel.</li>
@@ -188,6 +188,25 @@
 
 <h2 id="verzije" class="page">11. Izmjene po verzijama</h2>
 <p class="soft">Sastavljeno iz historije koda. Datumi su datumi izmjena u kodu, ne nužno datumi objave.</p>
+
+<h3 id="v2.0.0">2.0.0 (30. 12. 2026.)</h3>
+<ul>
+  <li>Novi, jednostavniji izgled cijelog programa. Tema (Kao sistem, Svijetla, Tamna) bira se u <b>Postavke → Izgled</b> i vrijedi na tom računaru; štampa je uvijek svijetla.</li>
+  <li>Meni ima ikone i novi redoslijed: Pregled, Uplate, Stanari, Zgrade, Priznanice, Izvještaji, Postavke. <b>Pomoć</b> i <b>Odjava</b> (ikona uz ime) su na dnu.</li>
+  <li>Na „Pregledu“ su najveći dugovi odmah ispod brojki, a dugme <b>Uplati</b> otvara „Nova uplata“ za tog stanara.</li>
+  <li>Na kartici stanara uz dug i mjesečni iznos prikazana je i zadnja uplata.</li>
+  <li>Na stranici „Zgrade“ dugme za uvoz zove se <b>Uvezi stanare</b>, a brisanje zgrade je u meniju <b>⋯</b>.</li>
+  <li>Prozori se zatvaraju dugmetom <b>✕</b>, a u „Nova uplata“ dugme za čuvanje pokazuje i iznos.</li>
+  <li>Na stranici „Priznanice“ format i dugme <b>Napravi</b> su ispod liste, uz broj odabranih.</li>
+  <li>U „Postavke → Rezervne kopije“ vraćanje podataka je u zasebnom dijelu.</li>
+  <li>Godina se bira iz padajuće liste.</li>
+  <li>Na stranici „Stanari“ nema više kolone „Neplaćeno“ (ostaje dug u KM), a kolona „m²“ se vidi samo kad neko ima upisanu površinu.</li>
+  <li>Na stranici zgrade stanje godine je u četiri kartice, a zaključivanje godine potvrđuje se u prozoru sa sažetkom. Štampani izvještaj ostaje u obliku tabele.</li>
+  <li>Na stranici „Izvještaji“ prvo su zgrade, pa mjeseci: prikazana su zadnja tri, a <b>Prikaži svih 12</b> otvara sve.</li>
+  <li>U Postavkama se kartice zovu <b>Profil</b> i <b>Kompanija</b>.</li>
+  <li>Program ima novu ikonu, koja se vidi i u meniju i na prijavi.</li>
+  <li>Potvrde za odjavu, brisanje troška ili prihoda i otključavanje godine otvaraju se u prozoru programa.</li>
+</ul>
 
 <h3 id="v1.5.8">1.5.8 (30. 12. 2026.)</h3>
 <ul>
