@@ -21,6 +21,11 @@
 
 ---
 
+## 📖 Uputstva
+
+- [**Kako koristiti program**](KAKO-KORISTITI.md): kratki vodič sa slikama
+- [**Pravila i izmjene**](https://kemalmuharemovic.github.io/upravitelj-zgrada-izdanja/pravila-i-izmjene.html): kako se računaju zaduženja i dug, i šta je novo
+
 ## ✨ Šta program radi
 
 | | |
@@ -39,7 +44,7 @@
 3. **Prijavite se** korisničkim nalogom koji ste dobili.
 
 > [!TIP]
-> Nove verzije ne morate preuzimati ručno. Program sam javi kada izađe nova, a vi kliknete **Ažuriraj**.
+> Nove verzije ne morate preuzimati ručno. Program sam preuzme novu verziju i javi kad je spremna, a vi kliknete **Restartuj i instaliraj**.
 
 ---
 

@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upravitelj zgrada: pravila i izmjene</title>
+<style>
+  :root { --ink:#18262b; --soft:#586a70; --line:#d5dddf; --main:#15565f; --warn:#fdebc4; }
+  * { box-sizing: border-box; }
+  body { font: 15px/1.55 "Segoe UI", system-ui, sans-serif; color: var(--ink); background: #fff; max-width: 820px; margin: 0 auto; padding: 32px 24px 64px; }
+  h1 { font-size: 28px; margin: 0 0 4px; color: var(--main); }
+  h2 { font-size: 21px; margin: 36px 0 8px; padding-bottom: 6px; border-bottom: 2px solid var(--main); }
+  h3 { font-size: 16px; margin: 20px 0 6px; }
+  ul { margin: 0; padding-left: 20px; }
+  li { margin: 3px 0; }
+  .soft { color: var(--soft); }
+  .note { background: var(--warn); border-radius: 8px; padding: 10px 14px; margin: 14px 0; }
+  nav { columns: 2; border: 1px solid var(--line); border-radius: 8px; padding: 12px 18px; margin-top: 20px; }
+  nav a { display: block; color: var(--main); text-decoration: none; }
+  @media print {
+    body { max-width: none; padding: 0; font-size: 11pt; }
+    nav { display: none; }
+    h2, h3 { break-after: avoid; }
+    li, .note { break-inside: avoid; }
+    .note { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .page { break-before: page; }
+  }
+</style>
+</head>
+<body>
+<h1>Upravitelj zgrada</h1>
+<p class="soft">Pravila programa i izmjene po verzijama. Stanje za verziju 1.5.8, sastavljeno 30. 12. 2026.</p>
+
+<nav aria-label="Sadržaj">
+  <a href="#zgrade">1. Zgrade i stanari</a>
+  <a href="#mjeseci">2. Mjesečno zaduženje</a>
+  <a href="#uplate">3. Uplate</a>
+  <a href="#dug">4. Dug i raniji dugovi</a>
+  <a href="#stranica">5. Stranica „Uplate“</a>
+  <a href="#finansije">6. Finansije i zaključivanje godine</a>
+  <a href="#pregled">7. Pregled i izvještaji</a>
+  <a href="#priznanice">8. Priznanice</a>
+  <a href="#uvoz">9. Uvoz i izvoz</a>
+  <a href="#podaci">10. Kopije, prijava i nadogradnja</a>
+  <a href="#verzije">11. Izmjene po verzijama</a>
+</nav>
+
+<h2 id="zgrade">1. Zgrade i stanari</h2>
+<h3>Zgrade</h3>
+<ul>
+  <li>Naziv zgrade je obavezan i dvije zgrade ne mogu imati isti naziv.</li>
+  <li>Brisanje zgrade briše i njene stanare, uplate, prihode i troškove. Prije toga se pravi rezervna kopija; ako kopija ne uspije, zgrada se ne briše.</li>
+  <li>Ako zgrada ima stanare ili upise, za brisanje morate upisati njen naziv.</li>
+</ul>
+<h3>Stanari</h3>
+<ul>
+  <li>Obavezno je ime. Mjesečni iznos ne može biti negativan.</li>
+  <li>Broj stana piše se kao 101, 12A ili 613/614; poslovni prostor kao PP-1, garaža kao G-5, parking kao P-15.</li>
+  <li>„Plaća od“ može biti od 2000. godine do najviše 24 mjeseca unaprijed. Zadnji mjesec ne može biti prije prvog.</li>
+  <li>Mjesec na koji je nešto uplaćeno mora ostati unutar perioda stanara.</li>
+  <li>Stanar koji ima bilo koju uplatu (i storniranu) ne može se obrisati. Umjesto toga upišite zadnji mjesec.</li>
+  <li>Stanar se ne može premjestiti u drugu zgradu ako bi to promijenilo uplate ili dug zaključene godine.</li>
+  <li>Stanar koji duguje iz zaključene godine ne može se obrisati.</li>
+  <li>Firma dobija dodatna polja: ID ili PDV broj, broj i datum ugovora.</li>
+</ul>
+
+<h2 id="mjeseci">2. Mjesečno zaduženje</h2>
+<ul>
+  <li>Program sam zadužuje svaki mjesec, od „Plaća od“ do tekućeg mjeseca (ili do zadnjeg mjeseca stanara).</li>
+  <li>Obračun po m²: površina stana × cijena stana, plus (parking/garaža + ostava) × njihova zajednička cijena. Zaokružuje se na fening.</li>
+  <li>Nova cijena važi od mjeseca koji odaberete. Mijenjaju se mjeseci na koje ništa nije uplaćeno i mjeseci <b>plaćeni unaprijed</b> (uplatom s datumom prije tog mjeseca), za koje se tada doplaćuje razlika. Mjesec se nikad ne spušta ispod uplaćenog. Ne mijenjaju se mjeseci plaćeni u svom mjesecu ili kasnije, otpisani mjeseci i mjeseci s iznosom 0, plaćeni mjeseci s ručno umanjenim iznosom i mjeseci u zaključenoj godini.</li>
+  <li>Iznos pojedinog mjeseca može se ručno promijeniti. Ne može biti manji od već plaćenog. Iznos 0 znači da se ne treba platiti.</li>
+  <li>Na kartici stanara klik na neplaćen mjesec otvara novu uplatu, a klik na plaćen mjesec (ili mjesec s iznosom 0) izmjenu iznosa.</li>
+</ul>
+
+<h2 id="uplate">3. Uplate</h2>
+<ul>
+  <li>Uplata ima iznos veći od nule, datum, način (gotovina ili banka) i po želji napomenu.</li>
+  <li>Kućica <b>Plaćeno u 2025.</b> u „Nova uplata“ služi za mjesece 2026. koji su plaćeni prije korištenja programa. Nudi se samo kad su svi odabrani mjeseci iz 2026., a dok je označena, mjeseci drugih godina ne mogu se odabrati. Uplata se ne upisuje i više se ništa ne naplaćuje; ono što je već uplaćeno ostaje.</li>
+  <li>Mjesec s iznosom 0 prikazan je zeleno.</li>
+  <li>Iznos se raspoređuje na odabrane stavke od najstarije. Djelimična uplata je dozvoljena.</li>
+  <li>Ako je iznos veći od duga za odabrane mjesece, višak se plaća unaprijed: prvo na ostale neplaćene stavke od najstarije, pa na naredne mjesece. Zadnji mjesec može ostati djelimično plaćen (žuto). Prije spremanja program pokazuje koji su to mjeseci.</li>
+  <li>Unaprijed se može platiti najviše 36 mjeseci, i ne dalje od zadnjeg mjeseca stanara.</li>
+  <li>Mjesec izvan perioda stanara ne može se platiti.</li>
+  <li>Uplata se ne briše, nego <b>stornira</b>. Tada ti mjeseci ponovo postaju neplaćeni, a uplata ostaje vidljiva kao stornirana.</li>
+  <li>Uplata s datumom u zaključenoj godini ne može se ni upisati ni stornirati.</li>
+</ul>
+
+<h2 id="dug">4. Dug i raniji dugovi</h2>
+<ul>
+  <li><b>Dug</b> je sve neplaćeno do tekućeg mjeseca, uključujući ranije godine. Budući mjeseci nisu dug.</li>
+  <li>Program sam računa dug tek <b>od januara 2026.</b></li>
+  <li>Mjeseci prije 2026. se ne računaju. Uplate na njih ostaju zapisane.</li>
+  <li>Dug prije 2026. upisujete ručno, jednim iznosom po godini (od 1990.): kartica stanara → <b>Raniji dugovi → + Dodaj godinu</b>.</li>
+  <li>Stari dug bez godine se ne računa.</li>
+  <li>Godina koja se već cijela računa iz mjeseci ne može se upisati ručno.</li>
+  <li>Neplaćeni mjeseci neke godine (od 2026. naviše) prelaze u „Raniji dugovi“ tek kad tu godinu <b>zaključite</b>. Do tada su uključeni u „Dug“, a plaćaju se tako da na stranici „Uplate“ odaberete tu godinu.</li>
+</ul>
+
+<h2 id="stranica">5. Stranica „Uplate“</h2>
+<ul>
+  <li>Prikazuje stanare jedne zgrade po mjesecima za odabranu godinu.</li>
+  <li>Kolona <b>Stari dug</b> sadrži ručno upisane godine i neplaćene mjesece iz zaključenih godina prije one koju gledate.</li>
+  <li>Mjeseci izvan perioda stanara su onemogućeni.</li>
+  <li>Odseljeni stanar koji duguje iz ranijih godina ostaje na spisku. Odseljeni su označeni žutom bojom i ikonom „i“ sa zadnjim mjesecom.</li>
+  <li>Klik na neplaćeno polje otvara novu uplatu, a klik na plaćeno izmjenu iznosa mjeseca, kao na kartici stanara. Plaćen „Stari dug“ i ime stanara otvaraju karticu.</li>
+  <li><b>PDF za oglasnu ploču</b> ispisuje odabranu zgradu i godinu krupnim slovima na A4 položeno. Ako stanari ne stanu na jedan list, nastavljaju se na sljedećem, pa se listovi lijepe jedan ispod drugog. PDF ne sadrži telefone, površine ni mjesečne iznose; za njega nije potreban Word.</li>
+  <li><b>Samo dužnici</b> prikazuje stanare koji imaju dug (bilo koje godine, i kad su platili samo dio). Isto vrijedi za PDF za oglasnu ploču; izvoz u Excel uvijek sadrži sve.</li>
+</ul>
+
+<h2 id="finansije">6. Finansije i zaključivanje godine</h2>
+<h3>Finansijsko stanje zgrade</h3>
+<ul>
+  <li>Prihod godine su uplate stanara <b>po datumu uplate</b> i ostali upisani prihodi.</li>
+  <li>Stanje = preneseno iz ranijih godina + prihodi − troškovi.</li>
+  <li>Prihod ili trošak ima mjesec, opis i iznos veći od nule; mjesec može biti najviše 24 mjeseca unaprijed.</li>
+</ul>
+<h3>Zaključivanje godine</h3>
+<ul>
+  <li>Godina se može zaključiti tek od 1. januara naredne godine, za svaku zgradu posebno. Time se zaključavaju i sve godine prije nje.</li>
+  <li>Prije zaključivanja upišite sve uplate s datumom u toj godini. Potvrda pokazuje koje se godine zaključuju, finansijsko stanje, broj dužnika i iznos koji prelazi u „Raniji dugovi“.</li>
+  <li>U zaključenoj godini ne mogu se upisivati ni brisati prihodi i troškovi, ni upisivati ni stornirati uplate s datumom u njoj.</li>
+  <li>Ne mijenja se ni dug stanara: iznos mjeseca, „Plaća od“ i zadnji mjesec unutar te godine, niti se može dodati stanar koji počinje u njoj. Uvoz takve stanare preskače i kaže koliko ih je.</li>
+  <li>Stari dug se i dalje može platiti: uplata nosi datum otvorene godine i prihod je te godine. Ručno upisan dug prije 2026. ostaje otvoren za izmjene.</li>
+  <li>Stranica zgrade za zaključenu godinu prikazuje „Dug na 31. 12. / Uplaćeno poslije / Ostaje“ po stanarima.</li>
+  <li>Od 1. januara „Pregled“ i stranica zgrade podsjećaju na nezaključenu prošlu godinu. Podsjetnik vide korisnici koji smiju zaključivati.</li>
+  <li>Otključati se može samo zadnja zaključena godina.</li>
+  <li>Godine zaključene ranije ostaju zaključene.</li>
+</ul>
+
+<h2 id="pregled">7. Pregled i izvještaji</h2>
+<ul>
+  <li><b>Pregled:</b> naplaćeno za tekući mjesec, ukupan dug, broj dužnika (i onih s dugom starijim od 6 mjeseci), stanje kase, naplata po mjesecima i zgradama, starost duga i najveći dugovi.</li>
+  <li><b>Stanje kase:</b> sve uplate stanara i ostali prihodi, umanjeni za troškove, za sve zgrade.</li>
+  <li>Dug ranijih godina upisan ručno računa se kao najstariji.</li>
+  <li><b>Izvještaji:</b> zaduženo i plaćeno po mjesecima i zgradama, spisak dužnika i izvoz u Excel.</li>
+</ul>
+
+<h2 id="priznanice">8. Priznanice</h2>
+<ul>
+  <li>Prave se za odabranu godinu, u formatu Word ili PDF. Za PDF je potreban Microsoft Word na računaru. Od novembra se unaprijed nudi naredna godina.</li>
+  <li>Svaki odabrani stanar mora imati iznos veći od nule i adresu (svoju ili adresu zgrade).</li>
+  <li>Stanari dobijaju priznanicu, a firme „Naknadu“ na A4 stranici s poreznim brojem.</li>
+  <li>Za više stanara dokumenti se spremaju u folder po zgradama.</li>
+  <li>Promijenjeni iznosi mogu se sačuvati u kartice stanara, od januara te godine.</li>
+  <li>Podaci o kompaniji i korisniku su obavezni. Word obrazac možete zamijeniti svojim.</li>
+</ul>
+
+<h2 id="uvoz">9. Uvoz i izvoz</h2>
+<h3>Stanari iz Excela ili Word priznanica</h3>
+<ul>
+  <li>Prije uvoza program pokazuje šta će biti uvezeno. Vaše datoteke se ne mijenjaju.</li>
+  <li>Stanar koji već postoji (ista zgrada, ime i broj stana) se preskače.</li>
+  <li>Broj stana upisan uz ime prebacuje se u polje za broj.</li>
+  <li>Ako tabela ima zbir sa garažom i ostavom, uzima se taj iznos.</li>
+  <li>Početni mjeseci u kojima niko u zgradi nije platio se ne zadužuju.</li>
+  <li>Stanari bez ijedne uplate označeni su žutom dok ne kliknete „Sve u redu“.</li>
+  <li>Kolona „Dug“ iz tabele se ne uvozi.</li>
+</ul>
+<h3>Troškovi iz Excela</h3>
+<ul>
+  <li>Upisi iste vrste, mjeseca i opisa koji već postoje se preskaču, kao i zaključene godine.</li>
+  <li>Uplate stanara se ne uvoze iz ove tabele.</li>
+</ul>
+
+<h2 id="podaci">10. Kopije, prijava i nadogradnja</h2>
+<h3>Rezervne kopije</h3>
+<ul>
+  <li>Kopija se pravi svaki dan pri pokretanju i pri zatvaranju ako je bilo izmjena; na računaru i na vanjskom disku ako je priključen.</li>
+  <li>Čuva se zadnjih 60 kopija i po jedna za svaki raniji mjesec.</li>
+  <li>Prije vraćanja kopije trenutni podaci se sačuvaju. Kopija iz novije verzije programa ne može se otvoriti.</li>
+  <li>Deinstalacija ne briše podatke.</li>
+</ul>
+<h3>Prijava i prava (kad je licenciranje uključeno)</h3>
+<ul>
+  <li>Za prijavu je potreban internet; poslije program radi i bez njega ograničen broj dana (obično 7).</li>
+  <li>Podaci i kopije su šifrirani.</li>
+  <li>Prava korisnika ograničavaju: unos stanara, uplate, storno, brisanje, uvoz i postavke (uključujući zaključivanje godine).</li>
+  <li>Zajedničke podatke o kompaniji mijenja jedan korisnik po firmi.</li>
+</ul>
+<h3>Nadogradnja</h3>
+<ul>
+  <li>Program provjerava nove verzije pri pokretanju, svakih 30 minuta i poslije buđenja računara iz spavanja.</li>
+  <li>Nova verzija se preuzima sama, u pozadini. Kad je spremna, pojavi se obavijest, a ako program nije u prvom planu, bljesne i njegova ikona na traci zadataka.</li>
+  <li>Instalira se na „Restartuj i instaliraj“ ili pri sljedećem zatvaranju. „Kasnije“ sakriva obavijest na 4 sata.</li>
+  <li>Ako nova verzija mijenja bazu, prije toga se sačuva kopija, a starija verzija te podatke više ne može otvoriti.</li>
+</ul>
+
+<h2 id="verzije" class="page">11. Izmjene po verzijama</h2>
+<p class="soft">Sastavljeno iz historije koda. Datumi su datumi izmjena u kodu, ne nužno datumi objave.</p>
+
+<h3 id="v1.5.8">1.5.8 (30. 12. 2026.)</h3>
+<ul>
+  <li>U „Nova uplata“ može se upisati veći iznos od duga za odabrane mjesece: višak se plaća unaprijed za naredne mjesece, najviše 36.</li>
+  <li>Kad cijena poraste, za mjesece plaćene unaprijed doplaćuje se razlika.</li>
+  <li>Na kartici stanara klik na neplaćen mjesec otvara istu „Nova uplata“ kao na stranici „Uplate“.</li>
+  <li>U „Nova uplata“ nova kućica <b>Plaćeno u 2025.</b> za neplaćene i djelimično plaćene mjesece 2026.</li>
+  <li>Mjeseci s iznosom 0 prikazani su zeleno.</li>
+  <li>Na stranici „Uplate“ klik na plaćen mjesec otvara izmjenu iznosa umjesto kartice stanara.</li>
+  <li>Nova verzija se preuzima sama, a obavijest nudi samo <b>Restartuj i instaliraj</b>.</li>
+  <li>Nove verzije provjeravaju se svakih 30 minuta i poslije buđenja računara, a „Kasnije“ sakriva obavijest na 4 sata, ne do sljedećeg pokretanja.</li>
+  <li>U meniju nova stavka <b>Pomoć</b> otvara vodič „Kako koristiti program“ u pregledniku.</li>
+</ul>
+
+<h3 id="v1.5.7">1.5.7 (29. 12. 2026.)</h3>
+<ul>
+  <li>Godina se zaključuje tek od 1. januara, a neplaćeni mjeseci prelaze u „Raniji dugovi“ tek nakon zaključivanja. Do tada su u „Dugu“.</li>
+  <li>Zaključena godina zaključava i zaduženja stanara.</li>
+  <li>Na stranici zgrade je tabela duga stanara za zaključenu godinu, a program podsjeća na nezaključenu godinu.</li>
+  <li>PDF priznanice za više stanara prave se znatno brže, a PDF datoteke su višestruko manje. Makaze na liniji za rezanje izgledaju malo drugačije.</li>
+  <li>Dok se dokumenti prave, na dugmetu se vidi koliko ih je gotovo, npr. 10/200.</li>
+  <li>Ako tokom pravljenja odete na drugu stranicu, napredak i ishod vide se u meniju.</li>
+  <li>Na stranici „Uplate“ novo dugme <b>PDF za oglasnu ploču</b>: čitljiva tabela uplata jedne zgrade za ispis.</li>
+  <li>Na stranici „Uplate“ filter <b>Samo dužnici</b>, koji vrijedi i za taj PDF.</li>
+</ul>
+
+<h3 id="v1.5.6">1.5.6 (29. 12. 2026.)</h3>
+<ul>
+  <li>Brojevi stanova upisuju se bez riječi: 101, PP-1, G-5 ili P-15. Novi unosi i uvoz se sami prevode, a drugi tekst se u prozoru stanara ne prihvata.</li>
+  <li>Ranije upisani brojevi se prevode pri prvom pokretanju, uz prethodnu kopiju podataka. Broj koji se ne može prevesti ostaje kakav jeste, a stanar je označen za provjeru.</li>
+</ul>
+
+<h3 id="v1.5.5">1.5.5 (29. 12. 2026.)</h3>
+<ul>
+  <li>Nova kartica <b>Raniji dugovi</b>, s ručnim unosom po godini i automatskim prijenosom neplaćenih mjeseci.</li>
+  <li>Dug prije 2026. i stari dug bez godine više se ne računaju. Na „Pregledu“ je spisak stanara na koje to utiče.</li>
+  <li>Kolona „Dug“ iz Excela se više ne uvozi.</li>
+  <li>Odseljeni dužnici ostaju na „Uplate“, označeni žutom.</li>
+  <li>Jednostavniji prozor za unos i izmjenu stanara.</li>
+  <li>Sortiranje stanara po broju stana.</li>
+  <li>Ispravljen uvoz garaže i ostave u mjesečni iznos i brojeva stana upisanih uz ime; ranije unesene možete pregledati i ispraviti.</li>
+</ul>
+
+<h3>1.5.4 (28. 12. 2026.)</h3>
+<ul><li>Priznanice se mogu napraviti i kao <b>PDF</b>.</li></ul>
+
+<h3>1.5.3 (25. 12. 2026.)</h3>
+<ul><li>Ispravljen prikaz navigacije i stranica preko cijelog ekrana.</li></ul>
+
+<h3>1.5.1 i 1.5.2 (25. 12. 2026.)</h3>
+<ul><li>Ispravke imena instalacija i postupka objave. Bez vidljivih izmjena u programu.</li></ul>
+
+<h3>1.5.0 (25. 12. 2026.)</h3>
+<ul>
+  <li>Automatska nadogradnja programa.</li>
+  <li>Stranica zgrade s finansijskim stanjem, prihodima, troškovima i zaključivanjem godine; uvoz troškova iz Excela.</li>
+  <li>Profil korisnika i kompanije, firme kao stanari i „Naknada“ za firme.</li>
+  <li>Novi „Pregled“ s grafikonima i ispravke uvoza iz Excela.</li>
+</ul>
+
+<h3>1.4.0 (22. 12. 2026.)</h3>
+<ul>
+  <li>Prijava i provjera licence preko interneta.</li>
+  <li>Šifriranje baze i rezervnih kopija.</li>
+</ul>
+<p class="soft">Verzija 1.4.0 i starije nemaju automatsku nadogradnju, pa se ažuriraju ručno.</p>
+</body>
+</html>
